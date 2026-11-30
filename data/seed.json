@@ -1,0 +1,681 @@
+{
+  "settings": {
+    "company": {
+      "name": "Grossiste PPN Démo",
+      "address": "Lot II A 45, Analakely, Antananarivo",
+      "phone": "+261 34 00 000 00",
+      "nif": "NIF 0000000000",
+      "stat": "STAT 00000 00 0000 0 00000"
+    },
+    "invoicePrefix": "FAC-",
+    "invoiceCounter": 3,
+    "taxes": [
+      {
+        "id": "t1",
+        "name": "TVA",
+        "rate": 20,
+        "active": true
+      }
+    ],
+    "paymentModes": [
+      "Espèces",
+      "MVola",
+      "Orange Money",
+      "Airtel Money",
+      "Virement",
+      "Chèque"
+    ],
+    "stockOutReasons": [
+      "Casse",
+      "Perte",
+      "Produit endommagé",
+      "Utilisation interne",
+      "Ajustement d'inventaire"
+    ],
+    "units": [
+      "pièce",
+      "kg",
+      "g",
+      "litre",
+      "bouteille",
+      "boîte",
+      "sachet",
+      "paquet",
+      "sac",
+      "carton",
+      "bidon",
+      "mètre"
+    ]
+  },
+  "users": [
+    {
+      "id": "u1",
+      "name": "Admin",
+      "role": "Administrateur"
+    },
+    {
+      "id": "u2",
+      "name": "Hery",
+      "role": "Vendeur"
+    },
+    {
+      "id": "u3",
+      "name": "Fara",
+      "role": "Gestionnaire de stock"
+    },
+    {
+      "id": "u4",
+      "name": "Nirina",
+      "role": "Caissier"
+    }
+  ],
+  "categories": [
+    "Hygiène",
+    "Huiles",
+    "Céréales",
+    "Épicerie",
+    "Produits laitiers"
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "ref": "SAV-B",
+      "name": "Savon B",
+      "category": "Hygiène",
+      "description": "Savon de ménage 200 g",
+      "unit": "pièce",
+      "purchasePrice": 1600,
+      "stockMin": 100,
+      "minQty": 10,
+      "step": 10,
+      "active": true,
+      "stock": 900,
+      "packagings": [
+        {
+          "id": "p1-u",
+          "name": "Pièce",
+          "coef": 1,
+          "price": 2000
+        },
+        {
+          "id": "p1-c",
+          "name": "Carton (50 pièces)",
+          "coef": 50,
+          "price": 100000
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "ref": "SAV-A",
+      "name": "Savon A",
+      "category": "Hygiène",
+      "description": "Savon de toilette",
+      "unit": "pièce",
+      "purchasePrice": 1200,
+      "stockMin": 50,
+      "minQty": 1,
+      "step": 1,
+      "active": true,
+      "stock": 40,
+      "packagings": [
+        {
+          "id": "p2-u",
+          "name": "Pièce",
+          "coef": 1,
+          "price": 1500
+        },
+        {
+          "id": "p2-c",
+          "name": "Carton (10 pièces)",
+          "coef": 10,
+          "price": 14500
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "ref": "HUI-1L",
+      "name": "Huile végétale 1 L",
+      "category": "Huiles",
+      "description": "",
+      "unit": "bouteille",
+      "purchasePrice": 7500,
+      "stockMin": 24,
+      "minQty": 1,
+      "step": 1,
+      "active": true,
+      "stock": 204,
+      "packagings": [
+        {
+          "id": "p3-u",
+          "name": "Bouteille",
+          "coef": 1,
+          "price": 9000
+        },
+        {
+          "id": "p3-c",
+          "name": "Carton (12 bouteilles)",
+          "coef": 12,
+          "price": 105000
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "ref": "RIZ-MK",
+      "name": "Riz Makalioka",
+      "category": "Céréales",
+      "description": "Riz local",
+      "unit": "kg",
+      "purchasePrice": 2700,
+      "stockMin": 200,
+      "minQty": 5,
+      "step": 1,
+      "active": true,
+      "stock": 1930,
+      "packagings": [
+        {
+          "id": "p4-u",
+          "name": "Kg",
+          "coef": 1,
+          "price": 3200
+        },
+        {
+          "id": "p4-s",
+          "name": "Sac (50 kg)",
+          "coef": 50,
+          "price": 155000
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "ref": "SUC-BL",
+      "name": "Sucre blanc",
+      "category": "Épicerie",
+      "description": "",
+      "unit": "kg",
+      "purchasePrice": 3900,
+      "stockMin": 100,
+      "minQty": 1,
+      "step": 1,
+      "active": true,
+      "stock": 400,
+      "packagings": [
+        {
+          "id": "p5-u",
+          "name": "Kg",
+          "coef": 1,
+          "price": 4500
+        },
+        {
+          "id": "p5-s",
+          "name": "Sac (50 kg)",
+          "coef": 50,
+          "price": 220000
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "ref": "LAIT-C",
+      "name": "Lait concentré sucré",
+      "category": "Produits laitiers",
+      "description": "Boîte 397 g",
+      "unit": "boîte",
+      "purchasePrice": 2900,
+      "stockMin": 48,
+      "minQty": 6,
+      "step": 6,
+      "active": true,
+      "stock": 48,
+      "packagings": [
+        {
+          "id": "p6-u",
+          "name": "Boîte",
+          "coef": 1,
+          "price": 3500
+        },
+        {
+          "id": "p6-c",
+          "name": "Carton (48 boîtes)",
+          "coef": 48,
+          "price": 160000
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "ref": "FAR-BL",
+      "name": "Farine de blé",
+      "category": "Épicerie",
+      "description": "",
+      "unit": "kg",
+      "purchasePrice": 2300,
+      "stockMin": 100,
+      "minQty": 1,
+      "step": 1,
+      "active": true,
+      "stock": 0,
+      "packagings": [
+        {
+          "id": "p7-u",
+          "name": "Kg",
+          "coef": 1,
+          "price": 2800
+        },
+        {
+          "id": "p7-s",
+          "name": "Sac (50 kg)",
+          "coef": 50,
+          "price": 135000
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "id": "c0",
+      "name": "Client comptant",
+      "company": "",
+      "phone": "",
+      "address": "",
+      "email": "",
+      "type": "Particulier",
+      "walkIn": true,
+      "note": "Vente au comptant uniquement"
+    },
+    {
+      "id": "c1",
+      "name": "Rasoa",
+      "company": "Épicerie Rasoa",
+      "phone": "034 11 222 33",
+      "address": "Andravoahangy, Antananarivo",
+      "email": "",
+      "type": "Professionnel",
+      "note": ""
+    },
+    {
+      "id": "c2",
+      "name": "Andry",
+      "company": "Supermarché Tana",
+      "phone": "033 44 555 66",
+      "address": "Ankorondrano, Antananarivo",
+      "email": "achat@exemple.mg",
+      "type": "Professionnel",
+      "note": "Paie souvent par MVola"
+    },
+    {
+      "id": "c3",
+      "name": "Jean Rakoto",
+      "company": "",
+      "phone": "032 77 888 99",
+      "address": "Ambohijatovo",
+      "email": "",
+      "type": "Particulier",
+      "note": ""
+    }
+  ],
+  "invoices": [
+    {
+      "id": "i1",
+      "number": "FAC-0001",
+      "date": "2026-11-20",
+      "dueDate": "",
+      "clientId": "c1",
+      "clientName": "Épicerie Rasoa",
+      "user": "Hery",
+      "lines": [
+        {
+          "productId": "p1",
+          "ref": "SAV-B",
+          "name": "Savon B",
+          "packagingName": "Carton (50 pièces)",
+          "coef": 50,
+          "qty": 2,
+          "unitPrice": 100000,
+          "total": 200000,
+          "baseQty": 100,
+          "unit": "pièce"
+        },
+        {
+          "productId": "p4",
+          "ref": "RIZ-MK",
+          "name": "Riz Makalioka",
+          "packagingName": "Sac (50 kg)",
+          "coef": 50,
+          "qty": 1,
+          "unitPrice": 155000,
+          "total": 155000,
+          "baseQty": 50,
+          "unit": "kg"
+        }
+      ],
+      "subtotal": 355000,
+      "discount": {
+        "type": "amount",
+        "value": 0,
+        "amount": 0
+      },
+      "taxes": [
+        {
+          "name": "TVA",
+          "rate": 20,
+          "amount": 71000
+        }
+      ],
+      "fees": 0,
+      "totalHT": 355000,
+      "totalTax": 71000,
+      "totalTTC": 426000,
+      "paid": 426000,
+      "balance": 0,
+      "status": "Payée"
+    },
+    {
+      "id": "i2",
+      "number": "FAC-0002",
+      "date": "2026-11-25",
+      "dueDate": "2026-11-28",
+      "clientId": "c2",
+      "clientName": "Supermarché Tana",
+      "user": "Hery",
+      "lines": [
+        {
+          "productId": "p3",
+          "ref": "HUI-1L",
+          "name": "Huile végétale 1 L",
+          "packagingName": "Carton (12 bouteilles)",
+          "coef": 12,
+          "qty": 3,
+          "unitPrice": 105000,
+          "total": 315000,
+          "baseQty": 36,
+          "unit": "bouteille"
+        },
+        {
+          "productId": "p5",
+          "ref": "SUC-BL",
+          "name": "Sucre blanc",
+          "packagingName": "Sac (50 kg)",
+          "coef": 50,
+          "qty": 2,
+          "unitPrice": 220000,
+          "total": 440000,
+          "baseQty": 100,
+          "unit": "kg"
+        }
+      ],
+      "subtotal": 755000,
+      "discount": {
+        "type": "amount",
+        "value": 0,
+        "amount": 0
+      },
+      "taxes": [
+        {
+          "name": "TVA",
+          "rate": 20,
+          "amount": 151000
+        }
+      ],
+      "fees": 0,
+      "totalHT": 755000,
+      "totalTax": 151000,
+      "totalTTC": 906000,
+      "paid": 300000,
+      "balance": 606000,
+      "status": "Partiellement payée"
+    },
+    {
+      "id": "i3",
+      "number": "FAC-0003",
+      "date": "2026-11-29",
+      "dueDate": "2026-12-15",
+      "clientId": "c3",
+      "clientName": "Jean Rakoto",
+      "user": "Hery",
+      "lines": [
+        {
+          "productId": "p4",
+          "ref": "RIZ-MK",
+          "name": "Riz Makalioka",
+          "packagingName": "Kg",
+          "coef": 1,
+          "qty": 20,
+          "unitPrice": 3200,
+          "total": 64000,
+          "baseQty": 20,
+          "unit": "kg"
+        },
+        {
+          "productId": "p6",
+          "ref": "LAIT-C",
+          "name": "Lait concentré sucré",
+          "packagingName": "Boîte",
+          "coef": 1,
+          "qty": 12,
+          "unitPrice": 3500,
+          "total": 42000,
+          "baseQty": 12,
+          "unit": "boîte"
+        }
+      ],
+      "subtotal": 106000,
+      "discount": {
+        "type": "amount",
+        "value": 0,
+        "amount": 0
+      },
+      "taxes": [
+        {
+          "name": "TVA",
+          "rate": 20,
+          "amount": 21200
+        }
+      ],
+      "fees": 0,
+      "totalHT": 106000,
+      "totalTax": 21200,
+      "totalTTC": 127200,
+      "paid": 0,
+      "balance": 127200,
+      "status": "Impayée"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay1",
+      "date": "2026-11-20",
+      "clientId": "c1",
+      "amount": 426000,
+      "mode": "Espèces",
+      "reference": "",
+      "note": "Payé à la vente",
+      "user": "Hery",
+      "allocations": [
+        {
+          "invoiceId": "i1",
+          "number": "FAC-0001",
+          "amount": 426000
+        }
+      ]
+    },
+    {
+      "id": "pay2",
+      "date": "2026-11-25",
+      "clientId": "c2",
+      "amount": 300000,
+      "mode": "MVola",
+      "reference": "MV-58841239",
+      "note": "Acompte",
+      "user": "Nirina",
+      "allocations": [
+        {
+          "invoiceId": "i2",
+          "number": "FAC-0002",
+          "amount": 300000
+        }
+      ]
+    }
+  ],
+  "movements": [
+    {
+      "id": "m1",
+      "date": "2026-11-15T08:00:00",
+      "productId": "p1",
+      "productName": "Savon B",
+      "type": "entrée",
+      "reason": "Stock initial",
+      "qty": 1000,
+      "packagingName": "Pièce",
+      "baseQty": 1000,
+      "user": "Fara",
+      "docRef": ""
+    },
+    {
+      "id": "m2",
+      "date": "2026-11-15T08:00:00",
+      "productId": "p2",
+      "productName": "Savon A",
+      "type": "entrée",
+      "reason": "Stock initial",
+      "qty": 40,
+      "packagingName": "Pièce",
+      "baseQty": 40,
+      "user": "Fara",
+      "docRef": ""
+    },
+    {
+      "id": "m3",
+      "date": "2026-11-15T08:00:00",
+      "productId": "p3",
+      "productName": "Huile végétale 1 L",
+      "type": "entrée",
+      "reason": "Stock initial",
+      "qty": 20,
+      "packagingName": "Carton (12 bouteilles)",
+      "baseQty": 240,
+      "user": "Fara",
+      "docRef": ""
+    },
+    {
+      "id": "m4",
+      "date": "2026-11-15T08:00:00",
+      "productId": "p4",
+      "productName": "Riz Makalioka",
+      "type": "entrée",
+      "reason": "Stock initial",
+      "qty": 40,
+      "packagingName": "Sac (50 kg)",
+      "baseQty": 2000,
+      "user": "Fara",
+      "docRef": ""
+    },
+    {
+      "id": "m5",
+      "date": "2026-11-15T08:00:00",
+      "productId": "p5",
+      "productName": "Sucre blanc",
+      "type": "entrée",
+      "reason": "Stock initial",
+      "qty": 10,
+      "packagingName": "Sac (50 kg)",
+      "baseQty": 500,
+      "user": "Fara",
+      "docRef": ""
+    },
+    {
+      "id": "m6",
+      "date": "2026-11-15T08:00:00",
+      "productId": "p6",
+      "productName": "Lait concentré sucré",
+      "type": "entrée",
+      "reason": "Stock initial",
+      "qty": 60,
+      "packagingName": "Boîte",
+      "baseQty": 60,
+      "user": "Fara",
+      "docRef": ""
+    },
+    {
+      "id": "m7",
+      "date": "2026-11-20T10:12:00",
+      "productId": "p1",
+      "productName": "Savon B",
+      "type": "sortie",
+      "reason": "Vente",
+      "qty": 2,
+      "packagingName": "Carton (50 pièces)",
+      "baseQty": 100,
+      "user": "Hery",
+      "docRef": "FAC-0001"
+    },
+    {
+      "id": "m8",
+      "date": "2026-11-20T10:12:00",
+      "productId": "p4",
+      "productName": "Riz Makalioka",
+      "type": "sortie",
+      "reason": "Vente",
+      "qty": 1,
+      "packagingName": "Sac (50 kg)",
+      "baseQty": 50,
+      "user": "Hery",
+      "docRef": "FAC-0001"
+    },
+    {
+      "id": "m9",
+      "date": "2026-11-25T14:30:00",
+      "productId": "p3",
+      "productName": "Huile végétale 1 L",
+      "type": "sortie",
+      "reason": "Vente",
+      "qty": 3,
+      "packagingName": "Carton (12 bouteilles)",
+      "baseQty": 36,
+      "user": "Hery",
+      "docRef": "FAC-0002"
+    },
+    {
+      "id": "m10",
+      "date": "2026-11-25T14:30:00",
+      "productId": "p5",
+      "productName": "Sucre blanc",
+      "type": "sortie",
+      "reason": "Vente",
+      "qty": 2,
+      "packagingName": "Sac (50 kg)",
+      "baseQty": 100,
+      "user": "Hery",
+      "docRef": "FAC-0002"
+    },
+    {
+      "id": "m11",
+      "date": "2026-11-29T09:05:00",
+      "productId": "p4",
+      "productName": "Riz Makalioka",
+      "type": "sortie",
+      "reason": "Vente",
+      "qty": 20,
+      "packagingName": "Kg",
+      "baseQty": 20,
+      "user": "Hery",
+      "docRef": "FAC-0003"
+    },
+    {
+      "id": "m12",
+      "date": "2026-11-29T09:05:00",
+      "productId": "p6",
+      "productName": "Lait concentré sucré",
+      "type": "sortie",
+      "reason": "Vente",
+      "qty": 12,
+      "packagingName": "Boîte",
+      "baseQty": 12,
+      "user": "Hery",
+      "docRef": "FAC-0003"
+    }
+  ]
+}
