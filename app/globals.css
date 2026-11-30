@@ -608,3 +608,5 @@ details.more-options > .inner { padding: 0 var(--space-md) var(--space-md); }
 .tax-row .rate input { width: 80px; }
 .switch { display: inline-flex; align-items: center; gap: var(--space-sm); cursor: pointer; font-size: 13px; color: var(--text-2); }
 .switch input { width: 18px; height: 18px; min-height: 0; accent-color: var(--accent); }
+
+.storage-warn { background: var(--amber-bg); color: var(--amber); font-size: 13px; font-weight: 500; padding: var(--space-sm) var(--space-lg); text-align: center; border-bottom: 1px solid #f3e0a6; }

@@ -1,10 +1,15 @@
-import { readDb, transaction, resetDb } from '@/lib/db';
+import { readDb, transaction, resetDb, storageMode } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
 // GET : tout le JSON
 export async function GET() {
-  return Response.json(await readDb());
+  try {
+    return Response.json(await readDb(), { headers: { 'X-Storage': storageMode } });
+  } catch (e) {
+    console.error('[api/db]', e);
+    return Response.json({ error: 'Impossible de lire les données : ' + e.message }, { status: 500 });
+  }
 }
 
 // PUT : remplace tout le JSON (éditeur de la page « Données JSON »)
@@ -18,15 +23,23 @@ export async function PUT(req) {
   const required = ['settings', 'products', 'clients', 'invoices', 'payments', 'movements'];
   const missing = required.filter((k) => !(k in next));
   if (missing.length) return Response.json({ error: 'Clés manquantes : ' + missing.join(', ') }, { status: 400 });
-  await transaction((db) => {
-    for (const k of Object.keys(db)) delete db[k];
-    Object.assign(db, next);
-  });
+  try {
+    await transaction((db) => {
+      for (const k of Object.keys(db)) delete db[k];
+      Object.assign(db, next);
+    });
+  } catch (e) {
+    return Response.json({ error: e.message }, { status: 500 });
+  }
   return Response.json({ ok: true });
 }
 
 // DELETE : réinitialise avec data/seed.json
 export async function DELETE() {
-  await resetDb();
+  try {
+    await resetDb();
+  } catch (e) {
+    return Response.json({ error: e.message }, { status: 500 });
+  }
   return Response.json({ ok: true });
 }

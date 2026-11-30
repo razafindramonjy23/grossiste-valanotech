@@ -17,6 +17,7 @@ export default function Topbar() {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [storage, setStorage] = useState('');
   const boxRef = useRef(null);
 
   useEffect(() => {
@@ -26,7 +27,10 @@ export default function Topbar() {
   useEffect(() => {
     setQ('');
     setOpen(false);
-    fetch('/api/db').then((r) => r.json()).then(setDb).catch(() => {});
+    fetch('/api/db', { cache: 'no-store' })
+      .then((r) => { setStorage(r.headers.get('X-Storage') || ''); return r.ok ? r.json() : null; })
+      .then((d) => d && setDb(d))
+      .catch(() => {});
   }, [path]);
 
   useEffect(() => {
@@ -76,6 +80,12 @@ export default function Topbar() {
   };
 
   return (
+    <>
+    {storage === 'tmp' && (
+      <div className="storage-warn no-print" role="status">
+        Mode démo temporaire : les données ne sont pas conservées. Ajoutez Upstash Redis dans Vercel → Storage.
+      </div>
+    )}
     <header className="topbar no-print">
       <button className="icon-btn menu-btn" onClick={() => window.dispatchEvent(new Event('open-nav'))} aria-label="Ouvrir le menu">
         <Menu size={20} />
@@ -120,5 +130,6 @@ export default function Topbar() {
         </select>
       </label>
     </header>
+    </>
   );
 }
