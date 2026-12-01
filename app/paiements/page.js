@@ -24,15 +24,27 @@ function Paiements() {
   const diff = amount - allocated;
 
   // Répartit le montant sur les factures, des plus anciennes aux plus récentes
-  const auto = (value = amount) => {
+  const auto = (value = amount, list = open) => {
     let rest = value;
     const a = {};
-    for (const i of open) {
+    for (const i of list) {
       const x = Math.min(rest, i.balance);
       if (x > 0) a[i.id] = x;
       rest -= x;
     }
     setAlloc(a);
+  };
+
+  // Au choix du client : montant = total dû, réparti sur ses factures (modifiable ensuite)
+  const pickClient = (id) => {
+    const list = db.invoices
+      .filter((i) => i.clientId === id && i.status !== 'Annulée' && i.balance > 0)
+      .sort((a, b) => a.date.localeCompare(b.date));
+    const total = list.reduce((s, i) => s + i.balance, 0);
+    setClientId(id);
+    setF({ ...f, amount: total > 0 ? String(total) : '' });
+    auto(total, list);
+    setMsg(null);
   };
 
   const submit = async () => {
@@ -89,7 +101,7 @@ function Paiements() {
         <div className="card action-first" style={{ position: 'sticky', top: 16 }}>
           <h2>Noter un paiement reçu</h2>
           <Field label="Quel client a payé ?" style={{ marginBottom: 10 }}>
-            <select value={clientId} onChange={(e) => { setClientId(e.target.value); setAlloc({}); setF({ ...f, amount: '' }); setMsg(null); }}>
+            <select value={clientId} onChange={(e) => pickClient(e.target.value)}>
               <option value="">— Choisir le client —</option>
               {db.clients.filter((c) => !c.walkIn).map((c) => {
                 const due = db.invoices.filter((i) => i.clientId === c.id && i.status !== 'Annulée').reduce((a, i) => a + i.balance, 0);

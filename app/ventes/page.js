@@ -16,7 +16,7 @@ export default function Vente() {
   const [search, setSearch] = useState('');
   const [discount, setDiscount] = useState({ type: 'percent', value: '' });
   const [fees, setFees] = useState('');
-  const [pay, setPay] = useState({ amount: '', mode: 'Espèces', reference: '' });
+  const [pay, setPay] = useState({ amount: null, mode: 'Espèces', reference: '' });
   const [dueDate, setDueDate] = useState('');
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -52,7 +52,9 @@ export default function Vente() {
   const products = db.products.filter(
     (p) => p.active && (p.name + ' ' + p.ref + ' ' + p.category).toLowerCase().includes(search.toLowerCase())
   );
-  const paid = Math.min(Number(pay.amount) || 0, view.totals.totalTTC);
+  // Client de passage : le total est proposé par défaut (il suit le panier) tant que rien n'est saisi
+  const payAmount = pay.amount ?? (client?.walkIn && view.totals.totalTTC > 0 ? view.totals.totalTTC : '');
+  const paid = Math.min(Number(payAmount) || 0, view.totals.totalTTC);
   const rest = view.totals.totalTTC - paid;
   const creditBlocked = client?.walkIn && rest > 0 && view.totals.totalTTC > 0;
   // Pourquoi le bouton « Valider » est grisé, en clair
@@ -198,7 +200,7 @@ export default function Vente() {
 
           <div className="form-row" style={{ marginTop: 14 }}>
             <Field label="Payé maintenant" hint="Vide = paiera plus tard">
-              <input type="number" min="0" value={pay.amount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} />
+              <input type="number" min="0" value={payAmount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} />
               <button className="btn small" style={{ marginTop: 4 }} onClick={() => setPay({ ...pay, amount: view.totals.totalTTC })}>Le client paie tout</button>
             </Field>
             <div className="field" style={{ gridColumn: '1 / -1' }}>

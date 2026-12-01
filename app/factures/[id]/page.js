@@ -12,7 +12,7 @@ function Facture() {
   const isNew = useSearchParams().get('new');
   const { db, act } = useDb();
   const [format, setFormat] = useState('a4');
-  const [pay, setPay] = useState({ amount: '', mode: 'Espèces', reference: '' });
+  const [pay, setPay] = useState({ amount: null, mode: 'Espèces', reference: '' });
   const [cancelReason, setCancelReason] = useState('');
   const [showCancel, setShowCancel] = useState(false);
   const [msg, setMsg] = useState(isNew ? { ok: true, text: 'La vente est enregistrée ! La facture est prête à imprimer et le stock a été mis à jour.' } : null);
@@ -26,6 +26,8 @@ function Facture() {
       </div>
     );
 
+  // Par défaut : tout le reste à payer, tant que l'utilisateur n'a pas saisi autre chose
+  const payAmount = pay.amount ?? inv.balance;
   const client = db.clients.find((c) => c.id === inv.clientId) || {};
   const co = db.settings.company;
   const payments = db.payments
@@ -34,10 +36,10 @@ function Facture() {
 
   const addPayment = async () => {
     try {
-      const amount = Number(pay.amount);
+      const amount = Number(payAmount);
       await act('addPayment', { clientId: inv.clientId, amount, mode: pay.mode, reference: pay.reference, allocations: [{ invoiceId: inv.id, amount }] });
       setMsg({ ok: true, text: amount >= inv.balance ? `Paiement de ${fmt(amount)} enregistré : la facture est entièrement payée.` : `Paiement de ${fmt(amount)} enregistré. Il reste ${fmt(inv.balance - amount)} à payer.` });
-      setPay({ ...pay, amount: '', reference: '' });
+      setPay({ ...pay, amount: null, reference: '' });
     } catch (e) {
       setMsg({ ok: false, text: e.message });
     }
@@ -187,7 +189,7 @@ function Facture() {
               <h2>Le client a payé ?</h2>
               <p className="muted" style={{ marginBottom: 10 }}>Il reste <b style={{ color: 'var(--red)' }}>{fmt(inv.balance)}</b> à payer.</p>
               <Field label="Montant reçu" style={{ marginBottom: 8 }}>
-                <input type="number" min="0" inputMode="decimal" value={pay.amount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} />
+                <input type="number" min="0" inputMode="decimal" value={payAmount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} />
                 <button className="btn small" style={{ marginTop: 4 }} onClick={() => setPay({ ...pay, amount: inv.balance })}>Il paie tout le reste</button>
               </Field>
               <div className="field" style={{ marginBottom: 8 }}>
@@ -195,7 +197,7 @@ function Facture() {
                 <PayModes modes={db.settings.paymentModes} value={pay.mode} onChange={(m) => setPay({ ...pay, mode: m })} />
               </div>
               <Field label="Référence" optional style={{ marginBottom: 10 }}><input value={pay.reference} onChange={(e) => setPay({ ...pay, reference: e.target.value })} /></Field>
-              <button className="btn primary big" onClick={addPayment} disabled={!(Number(pay.amount) > 0)}><Wallet size={18} /> Enregistrer le paiement</button>
+              <button className="btn primary big" onClick={addPayment} disabled={!(Number(payAmount) > 0)}><Wallet size={18} /> Enregistrer le paiement</button>
             </div>
           )}
           {inv.status !== 'Annulée' && (
