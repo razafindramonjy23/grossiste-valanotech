@@ -73,7 +73,7 @@ function Facture() {
       </div>
       <div className="no-print"><Msg msg={msg} /></div>
 
-      <div className="split" style={{ gridTemplateColumns: 'minmax(0, 1fr) 300px' }}>
+      <div className="split">
         <div>
           {format === 'a4' ? (
             <div className="invoice">
@@ -183,7 +183,7 @@ function Facture() {
           )}
         </div>
 
-        <div className="no-print">
+        <div className="no-print action-first">
           {inv.status !== 'Annulée' && inv.balance > 0 && (
             <div className="card">
               <h2>Le client a payé ?</h2>
