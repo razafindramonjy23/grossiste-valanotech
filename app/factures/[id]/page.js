@@ -15,6 +15,7 @@ function Facture() {
   const [pay, setPay] = useState({ amount: null, mode: 'Espèces', reference: '' });
   const [cancelReason, setCancelReason] = useState('');
   const [showCancel, setShowCancel] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(isNew ? { ok: true, text: 'La vente est enregistrée ! La facture est prête à imprimer et le stock a été mis à jour.' } : null);
 
   if (!db) return <Loading />;
@@ -28,6 +29,7 @@ function Facture() {
 
   // Par défaut : tout le reste à payer, tant que l'utilisateur n'a pas saisi autre chose
   const payAmount = pay.amount ?? inv.balance;
+  const overBalance = Number(payAmount) > inv.balance;
   const client = db.clients.find((c) => c.id === inv.clientId) || {};
   const co = db.settings.company;
   const payments = db.payments
@@ -35,6 +37,8 @@ function Facture() {
     .filter((p) => p.alloc);
 
   const addPayment = async () => {
+    if (busy) return;
+    setBusy(true);
     try {
       const amount = Number(payAmount);
       await act('addPayment', { clientId: inv.clientId, amount, mode: pay.mode, reference: pay.reference, allocations: [{ invoiceId: inv.id, amount }] });
@@ -42,16 +46,22 @@ function Facture() {
       setPay({ ...pay, amount: null, reference: '' });
     } catch (e) {
       setMsg({ ok: false, text: e.message });
+    } finally {
+      setBusy(false);
     }
   };
 
   const cancel = async () => {
+    if (busy) return;
+    setBusy(true);
     try {
       await act('cancelInvoice', { invoiceId: inv.id, reason: cancelReason });
       setMsg({ ok: true, text: 'La facture est annulée et la marchandise est revenue dans le stock.' });
       setShowCancel(false);
     } catch (e) {
       setMsg({ ok: false, text: e.message });
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -191,15 +201,16 @@ function Facture() {
               <h2>Le client a payé ?</h2>
               <p className="muted" style={{ marginBottom: 10 }}>Il reste <b style={{ color: 'var(--red)' }}>{fmt(inv.balance)}</b> à payer.</p>
               <Field label="Montant reçu" style={{ marginBottom: 8 }}>
-                <input type="number" min="0" inputMode="decimal" value={payAmount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} />
+                <input type="number" min="0" max={inv.balance} inputMode="decimal" value={payAmount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} />
                 <button className="btn small" style={{ marginTop: 4 }} onClick={() => setPay({ ...pay, amount: inv.balance })}>Il paie tout le reste</button>
+                {overBalance && <div className="hint err" style={{ marginTop: 4 }}>Le montant dépasse le reste à payer ({fmt(inv.balance)}).</div>}
               </Field>
               <div className="field" style={{ marginBottom: 8 }}>
                 <span>Payé par</span>
                 <PayModes modes={db.settings.paymentModes} value={pay.mode} onChange={(m) => setPay({ ...pay, mode: m })} />
               </div>
               <Field label="Référence" optional style={{ marginBottom: 10 }}><input value={pay.reference} onChange={(e) => setPay({ ...pay, reference: e.target.value })} /></Field>
-              <button className="btn primary big" onClick={addPayment} disabled={!(Number(payAmount) > 0)}><Wallet size={18} /> Enregistrer le paiement</button>
+              <button className="btn primary big" onClick={addPayment} disabled={busy || !(Number(payAmount) > 0) || overBalance}><Wallet size={18} /> {busy ? 'Enregistrement…' : 'Enregistrer le paiement'}</button>
             </div>
           )}
           {inv.status !== 'Annulée' && (
@@ -214,7 +225,7 @@ function Facture() {
                 <>
                   <Field label="Pourquoi l'annuler ?" hint="Obligatoire, ex. erreur de quantité" style={{ marginBottom: 8 }}><input value={cancelReason} onChange={(e) => setCancelReason(e.target.value)} autoFocus /></Field>
                   <div className="actions">
-                    <button className="btn danger" onClick={cancel} disabled={!cancelReason.trim()}>Oui, annuler la facture</button>
+                    <button className="btn danger" onClick={cancel} disabled={busy || !cancelReason.trim()}>{busy ? 'Annulation…' : 'Oui, annuler la facture'}</button>
                     <button className="btn" onClick={() => setShowCancel(false)}>Non, garder</button>
                   </div>
                 </>
