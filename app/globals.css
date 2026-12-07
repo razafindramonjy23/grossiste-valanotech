@@ -482,6 +482,7 @@ textarea.json { width: 100%; height: 65vh; font: 12.5px/1.5 ui-monospace, Menlo,
   .main { padding: var(--space-lg); }
   .split, .g2, .g3 { grid-template-columns: 1fr; }
   .split > .action-first { order: -1; position: static !important; }
+  .inv-head, .inv-meta { flex-wrap: wrap; }
   .quick { grid-template-columns: 1fr 1fr; }
   .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

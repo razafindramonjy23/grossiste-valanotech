@@ -108,22 +108,24 @@ function Facture() {
                 )}
                 {inv.status === 'Payée' && <div style={{ color: 'var(--green)', alignSelf: 'center' }}><span className="stamp">PAYÉE</span></div>}
               </div>
-              <table>
-                <thead><tr><th>Réf.</th><th>Désignation</th><th>Conditionnement</th><th className="right">Qté</th><th className="right">P.U.</th><th className="right">Montant</th></tr></thead>
-                <tbody>
-                  {inv.lines.map((l, i) => (
-                    <tr key={i}>
-                      <td className="mono">{l.ref}</td>
-                      <td>{l.name}</td>
-                      <td>{l.packagingName}</td>
-                      <td className="right">{num(l.qty)}</td>
-                      <td className="right nowrap">{fmt(l.unitPrice)}</td>
-                      <td className="right nowrap">{fmt(l.total)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 24, marginTop: 16 }}>
+              <div className="table-wrap">
+                <table>
+                  <thead><tr><th>Réf.</th><th>Désignation</th><th>Conditionnement</th><th className="right">Qté</th><th className="right">P.U.</th><th className="right">Montant</th></tr></thead>
+                  <tbody>
+                    {inv.lines.map((l, i) => (
+                      <tr key={i}>
+                        <td className="mono">{l.ref}</td>
+                        <td>{l.name}</td>
+                        <td>{l.packagingName}</td>
+                        <td className="right">{num(l.qty)}</td>
+                        <td className="right nowrap">{fmt(l.unitPrice)}</td>
+                        <td className="right nowrap">{fmt(l.total)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 24, marginTop: 16 }}>
                 <div style={{ flex: 1 }}>
                   <h3>Règlements</h3>
                   {payments.length === 0 && <p className="muted">Aucun paiement enregistré.</p>}
@@ -131,7 +133,7 @@ function Facture() {
                     <div key={p.id} className="hint">{fmtDate(p.date)} · {p.mode}{p.reference ? ` (${p.reference})` : ''} : <b>{fmt(p.alloc.amount)}</b></div>
                   ))}
                 </div>
-                <table className="totals" style={{ width: 280 }}>
+                <table className="totals" style={{ width: 280, maxWidth: '100%' }}>
                   <tbody>
                     <tr><td>Sous-total</td><td className="right">{fmt(inv.subtotal)}</td></tr>
                     {inv.discount?.amount > 0 && (
